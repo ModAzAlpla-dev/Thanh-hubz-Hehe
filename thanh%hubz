@@ -1,0 +1,38 @@
+--======================================================================================--
+--    CHIM HUB | GARDEN AUTO-FARM (PRO VERSION - ANTI SPAM)                             --
+--======================================================================================--
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0, 150, 0, 100)
+Frame.Position = UDim2.new(0.5, -75, 0.5, -50)
+Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Frame.Active = true Frame.Draggable = true
+Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 12)
+
+local Toggle = Instance.new("TextButton", Frame)
+Toggle.Size = UDim2.new(0.8, 0, 0.6, 0)
+Toggle.Position = UDim2.new(0.1, 0, 0.2, 0)
+Toggle.Text = "AUTO: OFF"
+Toggle.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+Instance.new("UICorner", Toggle).CornerRadius = UDim.new(0, 8)
+
+_G.Auto = false
+Toggle.MouseButton1Click:Connect(function()
+    _G.Auto = not _G.Auto
+    Toggle.Text = _G.Auto and "AUTO COLLECTC: ON" or "AUTO COLLECTS: OFF"
+    Toggle.BackgroundColor3 = _G.Auto and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(200, 0, 0)
+    
+    if _G.Auto then
+        task.spawn(function()
+            while _G.Auto do
+                for _, v in pairs(workspace:GetDescendants()) do
+                    -- CHỈ NHẶT CÂY (LỌC THEO TÊN), KHÔNG SPAM CÁI KHÁC
+                    if v:IsA("ProximityPrompt") and (string.find(v.Parent.Name, "Plant") or string.find(v.Parent.Name, "Crop") or string.find(v.Parent.Name, "Harvest")) then
+                        fireproximityprompt(v)
+                    end
+                end
+                task.wait(0.0001) -- Delay an toàn, không bị spam lỗi
+            end
+        end)
+    end
+end)
